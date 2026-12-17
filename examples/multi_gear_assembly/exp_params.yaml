@@ -1,0 +1,163 @@
+task_name: ADAM_U_MULTI_GEAR_ASSEMBLY
+device: cpu
+robot_type: adam_u
+hand_type: pnd_hand
+seed: 42
+fix_waist: true
+fix_neck: false
+action_source: dds # choices=[dds]
+camera_type: isaacsim # choices=[isaacsim]
+
+dds:
+  domain_id: 0
+  hz: 400
+  namespace: /adam_u
+  lowcmd_topic: /lowcmd
+  lowstate_topic: /lowstate
+  handcmd_topic: /handcmd
+  handstate_topic: /handstate
+
+zmq:
+  host: 127.0.0.1
+  fps: 30
+  head_camera:
+    enable_zmq: true
+    zmq_port: 55555
+    encoding_type: jpeg # choices=[jpeg, webp]
+    jpeg_quality: 80
+    webp_quality: 80
+  left_wrist_camera:
+    enable_zmq: true
+    zmq_port: 55556
+    encoding_type: jpeg
+    jpeg_quality: 80
+    webp_quality: 80
+  right_wrist_camera:
+    enable_zmq: true
+    zmq_port: 55557
+    encoding_type: jpeg
+    jpeg_quality: 80
+    webp_quality: 80
+
+webrtc:
+  host: 0.0.0.0
+  fps: 30
+  head_camera:
+    enable_webrtc: true
+    webrtc_port: 60003
+    webrtc_codec: h264
+  left_wrist_camera:
+    enable_webrtc: false
+    webrtc_port: 60003
+    webrtc_codec: h264
+  right_wrist_camera:
+    enable_webrtc: false
+    webrtc_port: 60003
+    webrtc_codec: h264
+
+robot:
+  action_scale: 1.0
+  initial_position: [-0.55, -0.45, 1.0]
+  body_joints:
+    - waistRoll
+    - waistPitch
+    - waistYaw
+    - neckYaw
+    - neckPitch
+    - shoulderPitch_Left
+    - shoulderRoll_Left
+    - shoulderYaw_Left
+    - elbow_Left
+    - wristYaw_Left
+    - wristPitch_Left
+    - wristRoll_Left
+    - shoulderPitch_Right
+    - shoulderRoll_Right
+    - shoulderYaw_Right
+    - elbow_Right
+    - wristYaw_Right
+    - wristPitch_Right
+    - wristRoll_Right
+  hand_joints:
+    - L_pinky_DIP_joint
+    - L_pinky_MCP_joint
+    - L_ring_DIP_joint
+    - L_ring_MCP_joint
+    - L_middle_DIP_joint
+    - L_middle_MCP_joint
+    - L_index_DIP_joint
+    - L_index_MCP_joint
+    - L_thumb_DIP_joint
+    - L_thumb_PIP_joint
+    - L_thumb_MCP_joint2
+    - L_thumb_MCP_joint1
+    - R_pinky_DIP_joint
+    - R_pinky_MCP_joint
+    - R_ring_DIP_joint
+    - R_ring_MCP_joint
+    - R_middle_DIP_joint
+    - R_middle_MCP_joint
+    - R_index_DIP_joint
+    - R_index_MCP_joint
+    - R_thumb_DIP_joint
+    - R_thumb_PIP_joint
+    - R_thumb_MCP_joint2
+    - R_thumb_MCP_joint1
+  initial_pose:
+    waistRoll: 0.0
+    waistPitch: 0.0
+    waistYaw: 0.0
+    neckYaw: 0.0
+    neckPitch: 0.5236
+    shoulderPitch_Left: 0.0
+    shoulderRoll_Left: 0.0
+    shoulderYaw_Left: 0.0
+    elbow_Left: -1.5708
+    wristYaw_Left: 0.0
+    wristPitch_Left: 0.0
+    wristRoll_Left: 0.0
+    shoulderPitch_Right: 0.0
+    shoulderRoll_Right: 0.0
+    shoulderYaw_Right: 0.0
+    elbow_Right: -1.5708
+    wristYaw_Right: 0.0
+    wristPitch_Right: 0.0
+    wristRoll_Right: 0.0
+    L_pinky_DIP_joint: 0.0
+    L_pinky_MCP_joint: 0.0
+    L_ring_DIP_joint: 0.0
+    L_ring_MCP_joint: 0.0
+    L_middle_DIP_joint: 0.0
+    L_middle_MCP_joint: 0.0
+    L_index_DIP_joint: 0.0
+    L_index_MCP_joint: 0.0
+    L_thumb_DIP_joint: 0.0
+    L_thumb_PIP_joint: 0.0
+    L_thumb_MCP_joint2: 0.0
+    L_thumb_MCP_joint1: 1.1
+    R_pinky_DIP_joint: 0.0
+    R_pinky_MCP_joint: 0.0
+    R_ring_DIP_joint: 0.0
+    R_ring_MCP_joint: 0.0
+    R_middle_DIP_joint: 0.0
+    R_middle_MCP_joint: 0.0
+    R_index_DIP_joint: 0.0
+    R_index_MCP_joint: 0.0
+    R_thumb_DIP_joint: 0.0
+    R_thumb_PIP_joint: 0.0
+    R_thumb_MCP_joint2: 0.0
+    R_thumb_MCP_joint1: 1.1
+
+cameras:
+  head_camera:
+    fps: 30
+    height: 1080
+    width: 1920
+  left_wrist_camera:
+    fps: 30
+    height: 480
+    width: 640
+  right_wrist_camera:
+    fps: 30
+    height: 480
+    width: 640
